@@ -1,0 +1,14 @@
+[
+  {
+    "name": "EXEMPLO – copie e ajuste os seletores CSS de uma página de catálogo",
+    "enabled": false,
+    "url": "https://exemplo.com/cursos",
+    "item": ".card-curso",
+    "title": ".titulo",
+    "link": "a",
+    "defaults": {
+      "provider": "Exemplo", "mode": "online", "language": "Português",
+      "free": true, "certificate": null, "schedule": "assincrono", "area": null
+    }
+  }
+]
