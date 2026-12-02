@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursos de Tecnologia – gratuitos, após as 18:30</title>
+<title>Cursos de Tecnologia – livres e de férias, após as 18:30</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#14161c;--mut:#5b6170;--ac:#2f5bea;--bd:#dfe2ea;--ok:#16794c}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--tx:#eceef4;--mut:#9aa1b2;--ac:#7c9bff;--bd:#2a2f3c;--ok:#4cc38a}}
@@ -20,12 +20,13 @@ label.chk{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid 
 </head>
 <body><main>
 <h1>Cursos de Tecnologia</h1>
-<p class="sub">Somente cursos gratuitos que cabem depois das 18:30 · Atualizado em <b id="upd"></b></p>
+<p class="sub">Cursos livres e de férias que cabem depois das 18:30 · Atualizado em <b id="upd"></b></p>
 <div class="bar">
 <input id="q" type="search" placeholder="Buscar curso ou instituição">
 <select id="area"><option value="">Todas as áreas</option></select>
 <select id="modo"><option value="">Online e presencial</option><option value="online">Online</option><option value="presencial">Presencial (Guarulhos)</option></select>
 <select id="lang"><option value="">Qualquer idioma</option><option>Português</option><option>Inglês</option></select>
+<label class="chk"><input type="checkbox" id="gra"> Só gratuitos</label>
 <label class="chk"><input type="checkbox" id="cert"> Só com certificado</label>
 <label class="chk"><input type="checkbox" id="fer"> Só cursos de férias</label>
 </div>
@@ -36,11 +37,11 @@ var DATA=__DATA__,D=DATA.courses,$=function(i){return document.getElementById(i)
 $("upd").textContent=DATA.updated.split("-").reverse().join("/");
 var A=[];D.forEach(function(x){if(A.indexOf(x.area)<0)A.push(x.area)});A.sort().forEach(function(a){var o=document.createElement("option");o.textContent=a;$("area").appendChild(o)});
 function e(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function r(){var q=$("q").value.toLowerCase(),a=$("area").value,m=$("modo").value,l=$("lang").value,c=$("cert").checked,f=$("fer").checked;
-var L=D.filter(function(x){return(!q||(x.title+x.provider+x.description).toLowerCase().indexOf(q)>-1)&&(!a||x.area===a)&&(!m||x.mode===m)&&(!l||x.language===l)&&(!c||x.certificate===true)&&(!f||x.vacation)});
+function r(){var q=$("q").value.toLowerCase(),a=$("area").value,m=$("modo").value,l=$("lang").value,c=$("cert").checked,f=$("fer").checked,g=$("gra").checked;
+var L=D.filter(function(x){return(!q||(x.title+x.provider+x.description).toLowerCase().indexOf(q)>-1)&&(!a||x.area===a)&&(!m||x.mode===m)&&(!l||x.language===l)&&(!c||x.certificate===true)&&(!f||x.vacation)&&(!g||x.free===true)});
 $("cnt").textContent=L.length+" curso(s)";
 $("grid").innerHTML=L.map(function(x){var h=x.schedule==="assincrono"?"Qualquer horário":"Após "+x.start_time;
-var cert=x.certificate===true?'<span class="k">Certificado</span>':(x.certificate===null?'<span>Certificado: conferir</span>':'');
-return'<div class="c"><h2>'+e(x.title)+'</h2><div class="o">'+e(x.provider)+'</div><div class="t"><span class="p">'+(x.mode==="online"?"Online":"Guarulhos")+'</span><span>'+e(x.area)+'</span><span>'+e(x.language)+'</span><span>'+h+'</span>'+cert+'</div><p>'+e(x.description)+'</p><a href="'+e(x.url)+'" target="_blank" rel="noopener">Ver curso →</a></div>'}).join("")}
-["q","area","modo","lang","cert","fer"].forEach(function(i){$(i).addEventListener("input",r)});r();
+var pr=x.free===true?'<span class="k">Gratuito</span>':'<span>Pago</span>';var cert=x.certificate===true?'<span class="k">Certificado</span>':(x.certificate===null?'<span>Certificado: conferir</span>':'');
+return'<div class="c"><h2>'+e(x.title)+'</h2><div class="o">'+e(x.provider)+'</div><div class="t"><span class="p">'+(x.mode==="online"?"Online":"Guarulhos")+'</span><span>'+e(x.area)+'</span><span>'+e(x.language)+'</span><span>'+h+'</span>'+pr+cert+'</div><p>'+e(x.description)+'</p><a href="'+e(x.url)+'" target="_blank" rel="noopener">Ver curso →</a></div>'}).join("")}
+["q","area","modo","lang","cert","fer","gra"].forEach(function(i){$(i).addEventListener("input",r)});r();
 </script></body></html>

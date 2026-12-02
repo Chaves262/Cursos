@@ -2,9 +2,9 @@
 """Coleta cursos de tecnologia, aplica as regras e gera dist/index.html.
 
 Regras de aceitação:
-  * somente cursos GRATUITOS (livres ou de férias);
+  * cursos livres ou de férias, pagos ou gratuitos (o site tem filtro de gratuidade);
   * online: assíncrono (qualquer horário) OU turma ao vivo a partir das 18:30;
-  * presencial: somente em Guarulhos, VERIFICADO, com início a partir das 18:30;
+  * presencial: somente em Guarulhos, VERIFICADO (preço e horário conferidos), com início a partir das 18:30;
   * idioma: português ou inglês; área de tecnologia.
 
 Uso:  python build_site.py [--no-check]
@@ -100,8 +100,8 @@ def evening_ok(c):
 def reject_reason(c):
     if not c.get("title") or not c.get("url"):
         return "sem título/link"
-    if c.get("free") is not True:
-        return "não gratuito/não confirmado"
+    if c.get("free") not in (True, False):
+        return "preço não informado"
     if c.get("language") not in LANGS:
         return "idioma"
     if not c.get("area"):
